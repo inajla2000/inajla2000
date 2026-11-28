@@ -4,124 +4,490 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>نجلاء السبيعي | Najla Alsubaie</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      margin: 0;
-      padding: 40px 20px;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #ffffff;
-      /* التدرج بين البنفسجي والأزرق الداكن */
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 45%, #4c1d95 100%);
-      min-height: 100vh;
+    :root {
+      --bg-dark: #090d16;
+      --bg-indigo: #1e1b4b;
+      --bg-purple: #4c1d95;
+      --accent-purple: #a855f7;
+      --accent-blue: #38bdf8;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.14);
     }
 
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-indigo) 50%, var(--bg-purple) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* كرات إضاءة متحركة في الخلفية */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      opacity: 0.45;
+      animation: float 10s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #7e22ce;
+      top: -60px;
+      right: -60px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: #1d4ed8;
+      bottom: -80px;
+      left: -80px;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, 40px) scale(1.1); }
+    }
+
+    /* شريط التنقل العلوي */
+    nav {
+      position: sticky;
+      top: 15px;
+      z-index: 100;
+      max-width: 880px;
+      margin: 15px auto 0;
+      padding: 12px 25px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: linear-gradient(90deg, #e9d5ff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #c084fc;
+    }
+
+    /* الحاوية الرئيسية */
     .container {
-      max-width: 850px;
-      margin: 0 auto;
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 16px;
+      max-width: 880px;
+      margin: 30px auto 60px;
+      padding: 0 20px;
+    }
+
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
       padding: 35px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      margin-bottom: 28px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    /* قسم الترحيب */
+    .hero {
+      text-align: center;
+      padding: 45px 30px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      color: #e9d5ff;
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #4ade80;
     }
 
     h1 {
-      margin-top: 0;
-      font-size: 2rem;
-      color: #e9d5ff;
+      margin: 0;
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #ffffff, #d8b4fe, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
-    .subtitle {
+    .typing-wrapper {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #38bdf8;
+      min-height: 32px;
+      direction: ltr;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      background-color: #c084fc;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    .bio {
+      max-width: 650px;
+      margin: 18px auto 28px;
       color: #cbd5e1;
-      line-height: 1.8;
+      line-height: 1.9;
       font-size: 1.05rem;
     }
 
-    .badges {
-      margin: 20px 0;
+    .actions {
       display: flex;
-      gap: 10px;
+      justify-content: center;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
-    h2 {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding-bottom: 10px;
-      margin-top: 35px;
-      color: #c4b5fd;
-    }
-
-    .skills-list {
-      line-height: 2.2;
-      color: #e2e8f0;
-    }
-
-    .project-card {
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(167, 139, 250, 0.3);
+    .btn {
+      padding: 11px 24px;
       border-radius: 12px;
-      padding: 20px;
-      margin-top: 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
     }
 
-    .project-card h3 {
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(124, 58, 237, 0.45);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(124, 58, 237, 0.65);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9d5ff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-3px);
+    }
+
+    /* العناوين */
+    .section-title {
+      font-size: 1.4rem;
       margin-top: 0;
-      color: #a78bfa;
+      margin-bottom: 22px;
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* شبكة المهارات */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 14px;
+    }
+
+    .skill-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px 12px;
+      text-align: center;
+      font-weight: 700;
+      color: #e2e8f0;
+      transition: all 0.3s ease;
+    }
+
+    .skill-item:hover {
+      transform: translateY(-5px);
+      border-color: #a855f7;
+      background: rgba(88, 28, 135, 0.35);
+      box-shadow: 0 8px 20px rgba(168, 85, 247, 0.25);
+    }
+
+    .skill-tag {
+      display: block;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    /* بطاقة المشروع */
+    .project-box {
+      background: rgba(10, 15, 30, 0.65);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.3s ease;
+    }
+
+    .project-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .project-header h3 {
+      margin: 0;
+      color: #c084fc;
+      font-size: 1.25rem;
+      direction: ltr;
+    }
+
+    .tech-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
     video {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-top: 15px;
       border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    /* إشعار النسخ */
+    .toast {
+      position: fixed;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: linear-gradient(135deg, #6d28d9, #1d4ed8);
+      color: white;
+      padding: 12px 26px;
+      border-radius: 30px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      transition: transform 0.35s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      margin-top: 40px;
     }
   </style>
 </head>
 <body>
 
+  <!-- كرات الإضاءة -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- شريط التنقل -->
+  <nav>
+    <div class="logo">Najla.dev</div>
+    <div class="nav-links">
+      <a href="#about">نبذة عني</a>
+      <a href="#skills">المهارات</a>
+      <a href="#projects">المشاريع</a>
+    </div>
+  </nav>
+
   <div class="container">
-    <h1>نجلاء السبيعي | Najla Alsubaie</h1>
-    <p class="subtitle">
-      <strong>Software Developer • Computer Science Graduate</strong><br>
-      Dart • Java • Android • iOS<br>
-      شغوفة ببناء تطبيقات مبتكرة، وتقديم تجارب مستخدم سلسة مدعومة بالتقنية الحديثة.
-    </p>
-
-    <div class="badges">
-      <a href="https://www.linkedin.com/in/najla-alsubaie-1797363b6" target="_blank">
-        <img src="https://img.shields.io/badge/LinkedIn-6A4C93?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a>
-      <a href="mailto:najlaalsubaie25@gmail.com">
-        <img src="https://img.shields.io/badge/Email-8E44AD?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-      </a>
-    </div>
-
-    <h2>اللغات والتقنيات والمهارات 🛠</h2>
-    <div class="skills-list">
-      <div>
-        <strong>تطوير الهواتف الذكية والبرمجة:</strong>
-        <img src="https://img.shields.io/badge/Dart-0175C2?style=flat&logo=dart&logoColor=white" alt="Dart">
-        <img src="https://img.shields.io/badge/Android-3DDC84?style=flat&logo=android&logoColor=white" alt="Android">
-        <img src="https://img.shields.io/badge/iOS-000000?style=flat&logo=apple&logoColor=white" alt="iOS">
-        <img src="https://img.shields.io/badge/Java-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java">
+    <!-- قسم الترحيب -->
+    <section id="about" class="glass-card hero">
+      <div class="status-badge">
+        <span class="dot"></span>
+        <span>متاحة للفرص والتعاون البرمجي</span>
       </div>
-      <div>
-        <strong>الأدوات والمهارات المهنية:</strong>
-        <img src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white" alt="GitHub">
-        <img src="https://img.shields.io/badge/Microsoft_Office-D83B01?style=flat&logo=microsoft-office&logoColor=white" alt="Office">
+      <h1>نجلاء السبيعي | Najla Alsubaie</h1>
+      <div class="typing-wrapper">
+        <span id="typed-text"></span><span class="cursor">|</span>
       </div>
-    </div>
+      <p class="bio">
+        خريجة علوم حاسب ومطورة برمجيات شغوفة ببناء تطبيقات مبتكرة، وتقديم تجارب مستخدم سلسة مدعومة بالتقنية الحديثة.
+      </p>
+      <div class="actions">
+        <a href="https://www.linkedin.com/in/najla-alsubaie-1797363b6" target="_blank" class="btn btn-primary">
+          حساب LinkedIn
+        </a>
+        <button onclick="copyEmail()" class="btn btn-outline">
+          نسخ البريد الإلكتروني 📋
+        </button>
+      </div>
+    </section>
 
-    <h2>🚀 My Projects</h2>
-    <div class="project-card">
-      <h3>Web Project | Book tickets | Java Netbeans</h3>
-      <p>فيديو استعراض المشروع 🎬</p>
-      <video controls>
-        <source src="https://github.com/user-attachments/assets/0a67b0b7-c478-443f-adec-b3b619884e59" type="video/mp4">
-      </video>
-    </div>
+    <!-- قسم المهارات -->
+    <section id="skills" class="glass-card">
+      <h2 class="section-title">🛠 اللغات والتقنيات والمهارات</h2>
+      <div class="skills-grid">
+        <div class="skill-item">Dart & Flutter<span class="skill-tag">Cross-Platform</span></div>
+        <div class="skill-item">Java<span class="skill-tag">OOP & Desktop</span></div>
+        <div class="skill-item">Android<span class="skill-tag">Mobile Apps</span></div>
+        <div class="skill-item">iOS<span class="skill-tag">Apple Ecosystem</span></div>
+        <div class="skill-item">Git & GitHub<span class="skill-tag">Version Control</span></div>
+        <div class="skill-item">MS Office<span class="skill-tag">Productivity</span></div>
+      </div>
+    </section>
+
+    <!-- قسم المشاريع -->
+    <section id="projects" class="glass-card">
+      <h2 class="section-title">🚀 أبرز المشاريع</h2>
+      <div class="project-box">
+        <div class="project-header">
+          <h3>Book Tickets Web Project</h3>
+          <div class="tech-pills">
+            <span class="pill">Java</span>
+            <span class="pill">NetBeans</span>
+            <span class="pill">Web App</span>
+          </div>
+        </div>
+        <p style="color: #cbd5e1; line-height: 1.7; margin-bottom: 10px;">
+          تطبيق ويب متكامل لحجز التذاكر وإدارة الحجوزات بواجهة تفاعلية ومنظمة.
+        </p>
+        <video controls>
+          <source src="https://github.com/user-attachments/assets/0a67b0b7-c478-443f-adec-b3b619884e59" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <footer>
+      تم التصميم والتطوير بواسطة نجلاء السبيعي © 2026
+    </footer>
   </div>
+
+  <div id="toast" class="toast">تم نسخ البريد الإلكتروني بنجاح! ✨</div>
+
+  <script>
+    // تأثير الكتابة التلقائية
+    const roles = [
+      "Software Developer",
+      "Computer Science Graduate",
+      "Mobile App Developer (Flutter / Android / iOS)",
+      "Java & Web Programmer"
+    ];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typedElement = document.getElementById("typed-text");
+
+    function typeEffect() {
+      const currentRole = roles[roleIndex];
+      if (isDeleting) {
+        typedElement.textContent = currentRole.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typedElement.textContent = currentRole.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 45 : 90;
+
+      if (!isDeleting && charIndex === currentRole.length) {
+        speed = 1800;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+      }
+
+      setTimeout(typeEffect, speed);
+    }
+
+    typeEffect();
+
+    // نسخ البريد الإلكتروني
+    function copyEmail() {
+      navigator.clipboard.writeText("najlaalsubaie25@gmail.com");
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+  </script>
 
 </body>
 </html>

@@ -32,14 +32,14 @@
       position: relative;
     }
 
-    /* كرات إضاءة متحركة في الخلفية */
+    /* كرات إضاءة ناعمة في الخلفية */
     .orb {
       position: fixed;
       border-radius: 50%;
       filter: blur(90px);
-      z-index: -1;
+      z-index: -2;
       opacity: 0.45;
-      animation: float 10s infinite alternate ease-in-out;
+      animation: floatOrb 10s infinite alternate ease-in-out;
     }
 
     .orb-1 {
@@ -59,9 +59,50 @@
       animation-delay: 3s;
     }
 
-    @keyframes float {
+    @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(30px, 40px) scale(1.1); }
+    }
+
+    /* حاوية الفقاعات المتحركة */
+    .bubbles-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.25), rgba(168, 85, 247, 0.08) 60%, rgba(56, 189, 248, 0.15));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.15);
+      animation: riseUp linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.9);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-55vh) translateX(18px) scale(1);
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-115vh) translateX(-18px) scale(1.05);
+        opacity: 0;
+      }
     }
 
     /* شريط التنقل العلوي */
@@ -165,8 +206,8 @@
     }
 
     .typing-wrapper {
-      margin-top: 10px;
-      font-size: 1.2rem;
+      margin-top: 12px;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #38bdf8;
       min-height: 32px;
@@ -178,6 +219,11 @@
       width: 2px;
       background-color: #c084fc;
       animation: blink 0.8s infinite;
+      margin-left: 3px;
+    }
+
+    .cursor.done {
+      display: none;
     }
 
     @keyframes blink {
@@ -185,12 +231,24 @@
       51%, 100% { opacity: 0; }
     }
 
+    /* ظهور النبذة بالتدريج واستقرارها */
     .bio {
-      max-width: 650px;
+      max-width: 660px;
       margin: 18px auto 28px;
       color: #cbd5e1;
       line-height: 1.9;
       font-size: 1.05rem;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fadeInBio 1.4s ease forwards;
+      animation-delay: 1.6s;
+    }
+
+    @keyframes fadeInBio {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .actions {
@@ -198,6 +256,9 @@
       justify-content: center;
       gap: 14px;
       flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeInBio 1s ease forwards;
+      animation-delay: 2.2s;
     }
 
     .btn {
@@ -248,7 +309,7 @@
     /* شبكة المهارات */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 14px;
     }
 
@@ -364,6 +425,9 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
 
+  <!-- الفقاعات المتحركة -->
+  <div class="bubbles-container" id="bubbles"></div>
+
   <!-- شريط التنقل -->
   <nav>
     <div class="logo">Najla.dev</div>
@@ -383,10 +447,10 @@
       </div>
       <h1>نجلاء السبيعي | Najla Alsubaie</h1>
       <div class="typing-wrapper">
-        <span id="typed-text"></span><span class="cursor">|</span>
+        <span id="typed-text"></span><span id="cursor" class="cursor">|</span>
       </div>
       <p class="bio">
-        خريجة علوم حاسب ومطورة برمجيات شغوفة ببناء تطبيقات مبتكرة، وتقديم تجارب مستخدم سلسة مدعومة بالتقنية الحديثة.
+        خريجة قسم الحاسب بتخصص برمجة، مطورة برمجيات شغوفة ببناء تطبيقات مبتكرة، وتقديم تجارب مستخدم سلسة مدعومة بالتقنية الحديثة.
       </p>
       <div class="actions">
         <a href="https://www.linkedin.com/in/najla-alsubaie-1797363b6" target="_blank" class="btn btn-primary">
@@ -406,7 +470,6 @@
         <div class="skill-item">Java<span class="skill-tag">OOP & Desktop</span></div>
         <div class="skill-item">Android<span class="skill-tag">Mobile Apps</span></div>
         <div class="skill-item">iOS<span class="skill-tag">Apple Ecosystem</span></div>
-        <div class="skill-item">Git & GitHub<span class="skill-tag">Version Control</span></div>
         <div class="skill-item">MS Office<span class="skill-tag">Productivity</span></div>
       </div>
     </section>
@@ -440,43 +503,47 @@
   <div id="toast" class="toast">تم نسخ البريد الإلكتروني بنجاح! ✨</div>
 
   <script>
-    // تأثير الكتابة التلقائية
-    const roles = [
-      "Software Developer",
-      "Computer Science Graduate",
-      "Mobile App Developer (Flutter / Android / iOS)",
-      "Java & Web Programmer"
-    ];
-    let roleIndex = 0;
+    // كتابة النص بالتدريج واستقراره دون مسح
+    const titleText = "Software Developer • Programming Specialist";
     let charIndex = 0;
-    let isDeleting = false;
     const typedElement = document.getElementById("typed-text");
+    const cursorElement = document.getElementById("cursor");
 
-    function typeEffect() {
-      const currentRole = roles[roleIndex];
-      if (isDeleting) {
-        typedElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-      } else {
-        typedElement.textContent = currentRole.substring(0, charIndex + 1);
+    function typeOnce() {
+      if (charIndex < titleText.length) {
+        typedElement.textContent += titleText.charAt(charIndex);
         charIndex++;
+        setTimeout(typeOnce, 45);
+      } else {
+        setTimeout(() => {
+          cursorElement.classList.add("done");
+        }, 800);
       }
-
-      let speed = isDeleting ? 45 : 90;
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        speed = 1800;
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        speed = 400;
-      }
-
-      setTimeout(typeEffect, speed);
     }
 
-    typeEffect();
+    typeOnce();
+
+    // توليد فقاعات زجاجية متحركة في الخلفية
+    const bubblesContainer = document.getElementById("bubbles");
+    const bubbleCount = 18;
+
+    for (let i = 0; i < bubbleCount; i++) {
+      const bubble = document.createElement("span");
+      bubble.classList.add("bubble");
+
+      const size = Math.random() * 45 + 15; // حجم بين 15px و 60px
+      const leftPos = Math.random() * 100; // موقع أفقي عشوائي
+      const duration = Math.random() * 12 + 10; // مدة الصعود بين 10 و 22 ثانية
+      const delay = Math.random() * 10; // تأخير عشوائي للبداية
+
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${leftPos}%`;
+      bubble.style.animationDuration = `${duration}s`;
+      bubble.style.animationDelay = `${delay}s`;
+
+      bubblesContainer.appendChild(bubble);
+    }
 
     // نسخ البريد الإلكتروني
     function copyEmail() {
